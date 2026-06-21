@@ -1,6 +1,7 @@
 //Brandon Webber
 //CYBF 350 Summer 2026
 
+//For some reason only runs in debug mode but could be an issue with my pc
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -10,12 +11,13 @@ int max_students = 5;
 
 int add_grade(int *grades, int grade, int current_students, int max_students) {
     // This function would add a grade to the grades array
-    if (current_students < max_students - 1) {
+    if (current_students < max_students) {
         grades[current_students] = grade;
-        return 0, current_students + 1; // Success, return new student count
+        printf("Grade added succesfully!\n\n");
+        return 0; // Success, return new student count
     } else {
         // If the current number of students has reached the maximum capacity, print an error message and return failure.
-        printf("Cannot add grade, capacity reached. Please expand capacity first.\n");
+        printf("Cannot add grade, capacity reached. Please expand capacity first.\n\n");
         return -1; // Failure, capacity reached
     }
 }
@@ -28,6 +30,7 @@ int print_grades(int *grades, int current_students) {
         printf("%d: %d\n", index, grades[index]);
         index++;
     }
+    printf("\n");
     return 0;
 }
 
@@ -38,10 +41,10 @@ int calculate_average(int *grades, int current_students) {
     }
     //calculate and print avaerage grade to user
     if (current_students > 0) {
-        printf("Average grade: %d\n", total / current_students);
+        printf("Average grade: %d\n\n", total / current_students);
     }else {
         //print an error message if 0 grades are logged
-        printf("No grades to calculate average.\n"); 
+        printf("No grades to calculate average.\n\n"); 
     }
     return 0;
 }
@@ -61,6 +64,7 @@ int expand_capacity(int **grades, int *current_capacity) {
 
 int main() {
     bool running = true;
+    int option;
     int current_students = 0;
     int *grades = malloc(max_students * sizeof(int));
     int *previous_grades = calloc(max_students, sizeof(int));
@@ -77,7 +81,8 @@ int main() {
         printf("3: Print average grade\n");
         printf("4: Expand Student Capacity\n");
         printf("5: Exit\n");
-        int option = scanf("%d", &option);
+        scanf("%d", &option);
+        printf("\n");
         if (option == 1) {
             //add a student grade to the grades array
             int grade;
@@ -100,7 +105,7 @@ int main() {
                 previous_grades[i] = grades[i];
             }
             if (expand_capacity(&grades, &max_students) == 0) {
-                printf("Capacity expanded successfully to %d.\n", max_students);
+                printf("Capacity expanded successfully to %d.\n\n", max_students);
             }
         } else if (option == 5) {
             running = false;
